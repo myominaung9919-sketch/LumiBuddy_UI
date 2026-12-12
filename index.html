@@ -4,220 +4,343 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport"
-      content="width=device-width, initial-scale=1">
-<title>Lumi Buddy 💜</title>
+ content="width=device-width,initial-scale=1">
+<title>Lumi Buddy V12.1</title>
 
 <style>
-  * { box-sizing: border-box; }
+* { box-sizing: border-box; }
 
-  body {
-    margin: 0;
-    min-height: 100vh;
-    font-family: -apple-system, Arial, sans-serif;
-    color: #fff;
-    background: linear-gradient(160deg,
-      #181429, #30244a);
-    text-align: center;
+:root {
+  --purple: #aa91f4;
+  --dark: #1b1730;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: white;
+  font-family: -apple-system, Arial, sans-serif;
+  background: linear-gradient(160deg,
+    #18142b, #48356d);
+  text-align: center;
+}
+
+.app {
+  max-width: 430px;
+  margin: auto;
+  padding: 25px 18px 45px;
+}
+
+h1 { margin: 5px 0; }
+
+.subtitle {
+  color: #c9baf1;
+  font-size: 14px;
+}
+
+.face-card {
+  margin: 22px 0 16px;
+  padding: 26px 12px 22px;
+  background: #30264f;
+  border-radius: 30px;
+}
+
+.face {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 240px;
+  height: 240px;
+  margin: auto;
+  border-radius: 50%;
+  border: 4px solid #ac94ef;
+  background: radial-gradient(circle at 36% 28%,
+    #9c83e5, #584092 75%);
+  box-shadow: 0 0 35px #9272dc66;
+  animation: floating 3.5s ease-in-out infinite;
+  overflow: hidden;
+}
+
+.eyes {
+  display: flex;
+  gap: 39px;
+  position: relative;
+  margin-top: 7px;
+}
+
+.eye {
+  position: relative;
+  width: 51px;
+  height: 65px;
+  border-radius: 50%;
+  background: #fff;
+  overflow: hidden;
+  transform-origin: center;
+  transition:
+    width .25s,
+    height .25s,
+    transform .25s,
+    border-radius .25s;
+}
+
+.pupil {
+  position: absolute;
+  width: 22px;
+  height: 29px;
+  left: 14px;
+  top: 23px;
+  border-radius: 50%;
+  background: #251a43;
+  transition: transform .22s ease-out;
+}
+
+.shine {
+  position: absolute;
+  width: 8px;
+  height: 10px;
+  left: 5px;
+  top: 4px;
+  border-radius: 50%;
+  background: white;
+}
+
+.mouth {
+  margin-top: 17px;
+  font-size: 38px;
+  line-height: 1;
+  transition: transform .2s;
+}
+
+.cheek {
+  position: absolute;
+  top: 146px;
+  width: 28px;
+  height: 13px;
+  background: #f5a1d8;
+  border-radius: 50%;
+  opacity: .65;
+}
+
+.cheek.left { left: 22px; }
+.cheek.right { right: 22px; }
+
+.tear {
+  display: none;
+  position: absolute;
+  top: 139px;
+  width: 9px;
+  height: 18px;
+  border-radius: 50% 50% 65% 65%;
+  background: #9fe8ff;
+  animation: falling 1.5s infinite;
+}
+
+.tear.left { left: 61px; }
+.tear.right { right: 61px; }
+
+#mood { margin: 20px 0 8px; }
+#message { color: #e1d5fa; min-height: 24px; }
+
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.stat, .touch-box {
+  background: #372c55;
+  border-radius: 18px;
+  padding: 17px 8px;
+  margin-bottom: 13px;
+}
+
+.stat strong {
+  display: block;
+  font-size: 24px;
+  margin-top: 9px;
+}
+
+button {
+  border: none;
+  border-radius: 15px;
+  padding: 14px;
+  font-size: 15px;
+  font-weight: bold;
+  color: #281a43;
+  background: #b9a0f5;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+button:disabled { opacity: .55; }
+
+.connect { width: 100%; }
+
+.buttons {
+  display: flex;
+  gap: 12px;
+  margin-top: 12px;
+}
+.buttons button { flex: 1; }
+
+#status {
+  margin-top: 17px;
+  color: #d8cafa;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+/* Natural blink */
+.eye.blink {
+  animation: blink .18s ease-in-out;
+}
+
+@keyframes blink {
+  0%,100% { transform: scaleY(1); }
+  50% { transform: scaleY(.08); }
+}
+
+@keyframes floating {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes falling {
+  0% { transform: translateY(0); opacity: 1; }
+  100% {
+    transform: translateY(22px);
+    opacity: 0;
   }
+}
 
-  .app {
-    max-width: 430px;
-    margin: auto;
-    padding: 26px 20px 45px;
+/* HAPPY */
+body.happy .mouth { color: white; }
+
+/* SURPRISED */
+body.surprised .eye {
+  width: 59px;
+  height: 73px;
+}
+body.surprised .mouth { transform: scale(1.2); }
+
+/* SAD */
+body.sad .eye {
+  transform: rotate(8deg);
+}
+body.sad .eye:last-child {
+  transform: rotate(-8deg);
+}
+body.sad .tear { display: block; }
+body.sad .cheek { opacity: .25; }
+
+/* SLEEPY */
+body.sleepy .eye {
+  height: 7px;
+  border-radius: 50%;
+  margin-top: 29px;
+  margin-bottom: 29px;
+}
+body.sleepy .pupil { display: none; }
+body.sleepy .face { animation-duration: 5s; }
+
+/* HOT */
+body.hot .eye {
+  height: 44px;
+  margin-top: 10px;
+  margin-bottom: 11px;
+}
+body.hot .cheek { background: #ff7777; }
+
+/* COLD */
+body.cold .face {
+  animation: shiver .19s ease-in-out infinite alternate;
+}
+@keyframes shiver {
+  from { transform: translateX(-2px); }
+  to { transform: translateX(2px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .face, .eye, .tear {
+    animation: none !important;
   }
-
-  h1 { margin: 8px 0; }
-
-  .subtitle {
-    color: #c4b8e4;
-    font-size: 13px;
-  }
-
-  .face-area {
-    margin: 25px 0 15px;
-    background: #30264c;
-    padding: 28px 12px;
-    border-radius: 30px;
-  }
-
-  .face {
-    width: 230px;
-    height: 230px;
-    border-radius: 50%;
-    margin: auto;
-    background: linear-gradient(145deg,
-      #7964bf, #493381);
-    box-shadow: 0 0 35px #8063bd55;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    animation: float 3s ease-in-out infinite;
-  }
-
-  .eyes {
-    display: flex;
-    gap: 43px;
-    margin-bottom: 22px;
-  }
-
-  .eye {
-    width: 34px;
-    height: 49px;
-    background: white;
-    border-radius: 50%;
-    animation: blink 5s infinite;
-  }
-
-  .mouth {
-    font-size: 35px;
-    line-height: 1;
-  }
-
-  #mood {
-    font-size: 21px;
-    font-weight: bold;
-    margin-top: 20px;
-  }
-
-  #message {
-    color: #e1d7fb;
-    min-height: 22px;
-  }
-
-  .stats {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-    margin: 18px 0;
-  }
-
-  .stat {
-    background: #342b50;
-    padding: 17px 8px;
-    border-radius: 17px;
-  }
-
-  .stat span {
-    display: block;
-    margin-top: 8px;
-    font-size: 22px;
-    font-weight: bold;
-  }
-
-  .touch-count {
-    background: #342b50;
-    padding: 15px;
-    border-radius: 17px;
-    margin-bottom: 18px;
-  }
-
-  button {
-    padding: 14px 18px;
-    border: 0;
-    border-radius: 16px;
-    background: #a68bea;
-    color: #201536;
-    font-weight: bold;
-    font-size: 15px;
-    cursor: pointer;
-  }
-
-  button:disabled {
-    opacity: .45;
-  }
-
-  .connect { width: 100%; }
-
-  .controls {
-    display: flex;
-    gap: 12px;
-    margin: 12px 0;
-  }
-
-  .controls button { flex: 1; }
-
-  .small {
-    color: #c4b8e4;
-    font-size: 13px;
-    margin-top: 14px;
-  }
-
-  @keyframes blink {
-    0%, 45%, 49%, 100% {
-      transform: scaleY(1);
-    }
-    47% {
-      transform: scaleY(.08);
-    }
-  }
-
-  @keyframes float {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-7px); }
-  }
+}
 </style>
 </head>
 
-<body>
+<body class="happy">
 <div class="app">
-  <h1>💜 Lumi Buddy</h1>
-  <div class="subtitle">Your little companion</div>
 
-  <div class="face-area">
+  <h1>💜 Lumi Buddy</h1>
+  <p class="subtitle">Your little companion</p>
+
+  <div class="face-card">
     <div class="face" id="face">
       <div class="eyes">
-        <div class="eye"></div>
-        <div class="eye"></div>
+        <div class="eye">
+          <div class="pupil">
+            <div class="shine"></div>
+          </div>
+        </div>
+        <div class="eye">
+          <div class="pupil">
+            <div class="shine"></div>
+          </div>
+        </div>
       </div>
+
+      <span class="cheek left"></span>
+      <span class="cheek right"></span>
+      <span class="tear left"></span>
+      <span class="tear right"></span>
+
       <div class="mouth" id="mouth">ᴗ</div>
     </div>
-    <div id="mood">HAPPY 😊</div>
+
+    <h2 id="mood">HAPPY 😊</h2>
     <p id="message">I'm happy to see you!</p>
   </div>
 
   <div class="stats">
     <div class="stat">
       🌡️ Temperature
-      <span id="temp">--°C</span>
+      <strong id="temp">--°C</strong>
     </div>
     <div class="stat">
       💧 Humidity
-      <span id="humidity">--%</span>
+      <strong id="humidity">--%</strong>
     </div>
   </div>
 
-  <div class="touch-count">
-    👆 Touch Count: <strong id="touch">0</strong>
+  <div class="touch-box">
+    👆 Touch Count:
+    <strong id="touch">--</strong>
   </div>
 
-  <button class="connect" id="connectBtn"
-          onclick="connectLumi()">
+  <button class="connect" onclick="connectLumi()"
+    id="connectBtn">
     🔵 Connect Lumi Buddy
   </button>
 
-  <div class="controls">
-    <button class="command" onclick="sendCommand('SAD')">
-      😢 SAD
-    </button>
-    <button class="command" onclick="sendCommand('HAPPY')">
-      😊 HAPPY
-    </button>
+  <div class="buttons">
+    <button onclick="sendCommand('SAD')">😢 SAD</button>
+    <button onclick="sendCommand('HAPPY')">😊 HAPPY</button>
   </div>
 
-  <div class="controls">
-    <button class="command" onclick="sendCommand('ON')">
-      💡 LED ON
-    </button>
-    <button class="command" onclick="sendCommand('OFF')">
-      🌙 LED OFF
-    </button>
+  <div class="buttons">
+    <button onclick="sendCommand('ON')">💡 LED ON</button>
+    <button onclick="sendCommand('OFF')">🌙 LED OFF</button>
   </div>
 
-  <div class="small" id="status">Not connected</div>
+  <p id="status">Not connected</p>
 </div>
 
 <script>
+// =====================================
+// BLUETOOTH UUIDs
+// =====================================
 const SERVICE =
   "4fafc201-1fb5-459e-8fcc-c5c9c331914b";
 
@@ -234,53 +357,148 @@ const EMOTION =
   "e1b90003-95e7-4b64-8e9e-11aa22bb33cc";
 
 let device = null;
-let commandCharacteristic = null;
+let commandChar = null;
 
-const decoder = new TextDecoder();
 const encoder = new TextEncoder();
+const decoder = new TextDecoder();
 
-function status(text) {
-  document.getElementById("status").textContent = text;
+const eyes = document.querySelectorAll(".eye");
+const pupils = document.querySelectorAll(".pupil");
+const connectBtn = document.getElementById("connectBtn");
+
+// =====================================
+// EXPRESSIVE EYES
+// =====================================
+let currentMood = "HAPPY";
+let gazeX = 0;
+let gazeY = 0;
+let trackingUntil = 0;
+
+function lookAt(x, y) {
+  gazeX = Math.max(-1, Math.min(1, x));
+  gazeY = Math.max(-1, Math.min(1, y));
+
+  pupils.forEach(pupil => {
+    pupil.style.transform =
+      `translate(${gazeX * 10}px, ${gazeY * 9}px)`;
+  });
 }
 
-function setMood(mood) {
+function blink() {
+  if (currentMood === "SLEEPY") return;
+
+  eyes.forEach(eye => {
+    eye.classList.remove("blink");
+    void eye.offsetWidth;
+    eye.classList.add("blink");
+  });
+}
+
+// Natural blink and occasional double blink
+function scheduleBlink() {
+  const delay = 2200 + Math.random() * 3500;
+
+  setTimeout(() => {
+    blink();
+
+    if (Math.random() < .25) {
+      setTimeout(blink, 330);
+    }
+
+    scheduleBlink();
+  }, delay);
+}
+
+scheduleBlink();
+
+// Eyes look around automatically
+setInterval(() => {
+  if (Date.now() < trackingUntil) return;
+
+  if (currentMood === "SLEEPY") {
+    lookAt(0, 0);
+    return;
+  }
+
+  lookAt(
+    Math.random() * 1.6 - .8,
+    Math.random() * 1.2 - .6
+  );
+}, 2300);
+
+// Follow finger / mouse on the face
+const face = document.getElementById("face");
+
+face.addEventListener("pointermove", event => {
+  const rect = face.getBoundingClientRect();
+
+  const x =
+    ((event.clientX - rect.left) / rect.width - .5) * 2;
+
+  const y =
+    ((event.clientY - rect.top) / rect.height - .5) * 2;
+
+  trackingUntil = Date.now() + 1800;
+  lookAt(x, y);
+});
+
+face.addEventListener("pointerleave", () => {
+  trackingUntil = 0;
+});
+
+// =====================================
+// EMOTION APPEARANCE
+// =====================================
+function showMood(text) {
+  const mood = text.trim().toUpperCase();
+
   const moods = {
     HAPPY: ["😊", "ᴗ", "I'm happy to see you!"],
-    SAD: ["😢", "︵", "Can you cheer me up?"],
     SURPRISED: ["😲", "O", "Oh! You touched me!"],
-    SLEEPY: ["😴", "﹏", "Zzz... I'm sleepy."],
-    HOT: ["🥵", "﹏", "It's getting hot!"],
-    COLD: ["🥶", "︵", "Brrr... So cold!"]
+    SAD: ["😢", "︵", "Can you cheer me up?"],
+    SLEEPY: ["😴", "﹏", "Zzz... Sweet dreams."],
+    HOT: ["🥵", "﹏", "It's so warm!"],
+    COLD: ["🥶", "︵", "Brrr... It's cold!"]
   };
 
   if (!moods[mood]) return;
 
-  const [emoji, mouth, message] = moods[mood];
+  currentMood = mood;
+
+  document.body.className = mood.toLowerCase();
 
   document.getElementById("mood").textContent =
-    mood + " " + emoji;
+    mood + " " + moods[mood][0];
 
-  document.getElementById("mouth").textContent = mouth;
-  document.getElementById("message").textContent = message;
+  document.getElementById("mouth").textContent =
+    moods[mood][1];
+
+  document.getElementById("message").textContent =
+    moods[mood][2];
+
+  if (mood === "SURPRISED") {
+    lookAt(0, 0);
+  }
 }
 
-function readText(dataView) {
-  return decoder.decode(
-    new Uint8Array(
-      dataView.buffer,
-      dataView.byteOffset,
-      dataView.byteLength
-    )
-  );
+// =====================================
+// SENSOR DATA
+// =====================================
+function setStatus(text) {
+  document.getElementById("status").textContent = text;
 }
 
-function updateSensor(text) {
+function decode(value) {
+  return decoder.decode(value);
+}
+
+function showSensor(text) {
   const match = text.match(
     /(-?\d+(?:\.\d+)?)C,\s*(\d+(?:\.\d+)?)%/
   );
 
   if (!match) {
-    status("Sensor: " + text);
+    setStatus("Sensor: " + text);
     return;
   }
 
@@ -291,6 +509,9 @@ function updateSensor(text) {
     match[2] + "%";
 }
 
+// =====================================
+// BLE SUBSCRIPTIONS
+// =====================================
 async function subscribe(service, uuid, handler) {
   const characteristic =
     await service.getCharacteristic(uuid);
@@ -298,90 +519,107 @@ async function subscribe(service, uuid, handler) {
   characteristic.addEventListener(
     "characteristicvaluechanged",
     event => {
-      handler(readText(event.target.value));
+      handler(decode(event.target.value));
     }
   );
 
   await characteristic.startNotifications();
 
-  // Read current value immediately too
   try {
-    const value = await characteristic.readValue();
-    handler(readText(value));
+    const initial =
+      await characteristic.readValue();
+
+    handler(decode(initial));
   } catch (error) {
-    console.log("Initial read:", error);
+    console.log("Initial read unavailable:", error);
   }
 
   return characteristic;
 }
 
+// =====================================
+// CONNECT BLUETOOTH
+// =====================================
 async function connectLumi() {
   if (!navigator.bluetooth) {
-    status("Open this HTTPS page in Bluefy.");
+    setStatus("Please open this HTTPS page in Bluefy.");
     return;
   }
 
-  const button = document.getElementById("connectBtn");
+  if (device && device.gatt.connected) {
+    device.gatt.disconnect();
+    return;
+  }
+
+  connectBtn.disabled = true;
 
   try {
-    button.disabled = true;
-    status("Searching for LumiBuddy...");
+    setStatus("Searching for LumiBuddy...");
 
-    // Must run from the Connect button press
     device = await navigator.bluetooth.requestDevice({
       filters: [{ name: "LumiBuddy" }],
       optionalServices: [SERVICE]
     });
 
     device.addEventListener(
-      "gattserverdisconnected",
-      () => {
-        commandCharacteristic = null;
-        button.disabled = false;
-        button.textContent = "🔵 Reconnect Lumi Buddy";
-        status("Disconnected");
+      "gattserverdisconnected", () => {
+        commandChar = null;
+        connectBtn.disabled = false;
+        connectBtn.textContent = "🔵 Connect Lumi Buddy";
+        setStatus("Disconnected");
       }
     );
 
     const server = await device.gatt.connect();
-    const service = await server.getPrimaryService(SERVICE);
+    const service =
+      await server.getPrimaryService(SERVICE);
 
-    commandCharacteristic =
+    commandChar =
       await service.getCharacteristic(COMMAND);
 
-    await subscribe(service, SENSOR, updateSensor);
+    await subscribe(service, SENSOR, showSensor);
 
     await subscribe(service, TOUCH, text => {
-      document.getElementById("touch").textContent = text;
+      document.getElementById("touch").textContent =
+        text.trim();
     });
 
-    await subscribe(service, EMOTION, text => {
-      setMood(text.trim().toUpperCase());
-    });
+    await subscribe(service, EMOTION, showMood);
 
-    status("Connected to LumiBuddy 💜");
-    button.textContent = "✅ LumiBuddy Connected";
+    setStatus("Connected to LumiBuddy 💜");
+    connectBtn.textContent = "✅ Connected – Tap to Disconnect";
+    connectBtn.disabled = false;
 
   } catch (error) {
-    status("Connection error: " + error.message);
-    button.disabled = false;
+    commandChar = null;
+    setStatus("Connection error: " + error.message);
+    connectBtn.disabled = false;
+    connectBtn.textContent = "🔵 Connect Lumi Buddy";
   }
 }
 
+// =====================================
+// SEND BLUETOOTH COMMAND
+// =====================================
 async function sendCommand(command) {
-  if (!commandCharacteristic) {
-    status("Connect LumiBuddy first.");
+  if (!commandChar) {
+    setStatus("Connect LumiBuddy first.");
     return;
   }
 
   try {
-    const data = encoder.encode(command);
+    const bytes = encoder.encode(command);
 
-    await commandCharacteristic.writeValueWithResponse(data);
+    if (commandChar.writeValueWithResponse) {
+      await commandChar.writeValueWithResponse(bytes);
+    } else {
+      await commandChar.writeValue(bytes);
+    }
 
-    status("Sent: " + command);
+    setStatus("Command sent: " + command);
+
   } catch (error) {
-    status("Write error: " + error.message);
+    setStatus("Write error: " + error.message);
   }
 }
 </script>
