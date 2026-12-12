@@ -333,6 +333,20 @@ body.cold .face {
     <button onclick="sendCommand('ON')">💡 LED ON</button>
     <button onclick="sendCommand('OFF')">🌙 LED OFF</button>
   </div>
+  
+<div class="buttons">
+  <button id="voiceBtn" onclick="enableLumiVoice()">
+    🔊 Enable Voice
+  </button>
+
+  <button onclick="testLumiVoice()">
+    💜 Hear Lumi
+  </button>
+</div>
+
+<p class="subtitle">
+  Tap Enable Voice once, then try Hear Lumi.
+</p>
 
   <p id="status">Not connected</p>
 </div>
@@ -479,8 +493,8 @@ function showMood(text) {
   if (mood === "SURPRISED") {
     lookAt(0, 0);
   }
+ reactToLumiMood(mood);
 }
-
 // =====================================
 // SENSOR DATA
 // =====================================
@@ -620,6 +634,145 @@ async function sendCommand(command) {
 
   } catch (error) {
     setStatus("Write error: " + error.message);
+  }
+}
+ 
+// =====================================
+// LUMI BUDDY PERSONALITY + VOICE
+// =====================================
+
+let lumiVoiceEnabled = false;
+let lumiSpeechBusy = false;
+let lumiLastSpokenMood = "";
+let lumiLastSpeechTime = 0;
+
+const lumiMessages = {
+  HAPPY: [
+    "Yay! I'm happy to see you!",
+    "Hello, my favorite human!",
+    "Today feels wonderful!"
+  ],
+  SURPRISED: [
+    "Oh! You surprised me!",
+    "Hehe! That tickles!",
+    "Wow! Hello there!"
+  ],
+  SAD: [
+    "I'm feeling a little sad.",
+    "Can you cheer me up?",
+    "A little love would make me happy."
+  ],
+  SLEEPY: [
+    "I'm getting sleepy.",
+    "Zzz... Sweet dreams!",
+    "I think it's nap time."
+  ],
+  HOT: [
+    "Phew! It's getting warm!",
+    "I wish I had a little fan!",
+    "It's a hot day!"
+  ],
+  COLD: [
+    "Brrr! It's chilly!",
+    "I wish I had a warm blanket!",
+    "Can we find somewhere cozy?"
+  ]
+};
+
+// Pick a random personality message
+function lumiMessage(mood) {
+  const messages = lumiMessages[mood] ||
+                   lumiMessages.HAPPY;
+
+  return messages[
+    Math.floor(Math.random() * messages.length)
+  ];
+}
+
+// Use speech synthesis on the iPhone
+function speakLumi(message) {
+  if (!lumiVoiceEnabled ||
+      !("speechSynthesis" in window)) {
+    return;
+  }
+
+  window.speechSynthesis.cancel();
+
+  const utterance = new SpeechSynthesisUtterance(
+    message
+  );
+
+  utterance.lang = "en-US";
+  utterance.rate = 0.93;
+  utterance.pitch = 1.25;
+  utterance.volume = 1.0;
+
+  lumiSpeechBusy = true;
+
+  utterance.onend = () => {
+    lumiSpeechBusy = false;
+  };
+
+  utterance.onerror = () => {
+    lumiSpeechBusy = false;
+  };
+
+  window.speechSynthesis.speak(utterance);
+}
+
+// User must enable voice by tapping
+function enableLumiVoice() {
+  if (!("speechSynthesis" in window)) {
+    setStatus("Speech is not supported in this browser.");
+    return;
+  }
+
+  lumiVoiceEnabled = true;
+
+  const button = document.getElementById("voiceBtn");
+  button.textContent = "🔊 Voice Enabled";
+
+  // Speech happens directly from user tap
+  speakLumi("Hello! I'm Lumi Buddy!");
+
+  setStatus("Lumi Voice enabled!");
+}
+
+// Test voice with a real button press
+function testLumiVoice() {
+  if (!lumiVoiceEnabled) {
+    enableLumiVoice();
+    return;
+  }
+
+  const message = lumiMessage(currentMood);
+
+  document.getElementById("message").textContent =
+    message;
+
+  speakLumi(message);
+}
+
+// Called whenever an emotion changes
+function reactToLumiMood(mood) {
+  const message = lumiMessage(mood);
+
+  document.getElementById("message").textContent =
+    message;
+
+  // Avoid repeating speech too frequently
+  const now = Date.now();
+
+  if (lumiLastSpokenMood === mood &&
+      now - lumiLastSpeechTime < 5000) {
+    return;
+  }
+
+  lumiLastSpokenMood = mood;
+  lumiLastSpeechTime = now;
+
+  if (lumiVoiceEnabled) {
+    speakLumi(message);
   }
 }
 </script>
