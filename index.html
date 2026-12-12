@@ -1,0 +1,389 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+      content="width=device-width, initial-scale=1">
+<title>Lumi Buddy 💜</title>
+
+<style>
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: -apple-system, Arial, sans-serif;
+    color: #fff;
+    background: linear-gradient(160deg,
+      #181429, #30244a);
+    text-align: center;
+  }
+
+  .app {
+    max-width: 430px;
+    margin: auto;
+    padding: 26px 20px 45px;
+  }
+
+  h1 { margin: 8px 0; }
+
+  .subtitle {
+    color: #c4b8e4;
+    font-size: 13px;
+  }
+
+  .face-area {
+    margin: 25px 0 15px;
+    background: #30264c;
+    padding: 28px 12px;
+    border-radius: 30px;
+  }
+
+  .face {
+    width: 230px;
+    height: 230px;
+    border-radius: 50%;
+    margin: auto;
+    background: linear-gradient(145deg,
+      #7964bf, #493381);
+    box-shadow: 0 0 35px #8063bd55;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    animation: float 3s ease-in-out infinite;
+  }
+
+  .eyes {
+    display: flex;
+    gap: 43px;
+    margin-bottom: 22px;
+  }
+
+  .eye {
+    width: 34px;
+    height: 49px;
+    background: white;
+    border-radius: 50%;
+    animation: blink 5s infinite;
+  }
+
+  .mouth {
+    font-size: 35px;
+    line-height: 1;
+  }
+
+  #mood {
+    font-size: 21px;
+    font-weight: bold;
+    margin-top: 20px;
+  }
+
+  #message {
+    color: #e1d7fb;
+    min-height: 22px;
+  }
+
+  .stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 18px 0;
+  }
+
+  .stat {
+    background: #342b50;
+    padding: 17px 8px;
+    border-radius: 17px;
+  }
+
+  .stat span {
+    display: block;
+    margin-top: 8px;
+    font-size: 22px;
+    font-weight: bold;
+  }
+
+  .touch-count {
+    background: #342b50;
+    padding: 15px;
+    border-radius: 17px;
+    margin-bottom: 18px;
+  }
+
+  button {
+    padding: 14px 18px;
+    border: 0;
+    border-radius: 16px;
+    background: #a68bea;
+    color: #201536;
+    font-weight: bold;
+    font-size: 15px;
+    cursor: pointer;
+  }
+
+  button:disabled {
+    opacity: .45;
+  }
+
+  .connect { width: 100%; }
+
+  .controls {
+    display: flex;
+    gap: 12px;
+    margin: 12px 0;
+  }
+
+  .controls button { flex: 1; }
+
+  .small {
+    color: #c4b8e4;
+    font-size: 13px;
+    margin-top: 14px;
+  }
+
+  @keyframes blink {
+    0%, 45%, 49%, 100% {
+      transform: scaleY(1);
+    }
+    47% {
+      transform: scaleY(.08);
+    }
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-7px); }
+  }
+</style>
+</head>
+
+<body>
+<div class="app">
+  <h1>💜 Lumi Buddy</h1>
+  <div class="subtitle">Your little companion</div>
+
+  <div class="face-area">
+    <div class="face" id="face">
+      <div class="eyes">
+        <div class="eye"></div>
+        <div class="eye"></div>
+      </div>
+      <div class="mouth" id="mouth">ᴗ</div>
+    </div>
+    <div id="mood">HAPPY 😊</div>
+    <p id="message">I'm happy to see you!</p>
+  </div>
+
+  <div class="stats">
+    <div class="stat">
+      🌡️ Temperature
+      <span id="temp">--°C</span>
+    </div>
+    <div class="stat">
+      💧 Humidity
+      <span id="humidity">--%</span>
+    </div>
+  </div>
+
+  <div class="touch-count">
+    👆 Touch Count: <strong id="touch">0</strong>
+  </div>
+
+  <button class="connect" id="connectBtn"
+          onclick="connectLumi()">
+    🔵 Connect Lumi Buddy
+  </button>
+
+  <div class="controls">
+    <button class="command" onclick="sendCommand('SAD')">
+      😢 SAD
+    </button>
+    <button class="command" onclick="sendCommand('HAPPY')">
+      😊 HAPPY
+    </button>
+  </div>
+
+  <div class="controls">
+    <button class="command" onclick="sendCommand('ON')">
+      💡 LED ON
+    </button>
+    <button class="command" onclick="sendCommand('OFF')">
+      🌙 LED OFF
+    </button>
+  </div>
+
+  <div class="small" id="status">Not connected</div>
+</div>
+
+<script>
+const SERVICE =
+  "4fafc201-1fb5-459e-8fcc-c5c9c331914b";
+
+const COMMAND =
+  "beb5483e-36e1-4688-b7f5-ea07361b26a8";
+
+const SENSOR =
+  "e1b90001-95e7-4b64-8e9e-11aa22bb33cc";
+
+const TOUCH =
+  "e1b90002-95e7-4b64-8e9e-11aa22bb33cc";
+
+const EMOTION =
+  "e1b90003-95e7-4b64-8e9e-11aa22bb33cc";
+
+let device = null;
+let commandCharacteristic = null;
+
+const decoder = new TextDecoder();
+const encoder = new TextEncoder();
+
+function status(text) {
+  document.getElementById("status").textContent = text;
+}
+
+function setMood(mood) {
+  const moods = {
+    HAPPY: ["😊", "ᴗ", "I'm happy to see you!"],
+    SAD: ["😢", "︵", "Can you cheer me up?"],
+    SURPRISED: ["😲", "O", "Oh! You touched me!"],
+    SLEEPY: ["😴", "﹏", "Zzz... I'm sleepy."],
+    HOT: ["🥵", "﹏", "It's getting hot!"],
+    COLD: ["🥶", "︵", "Brrr... So cold!"]
+  };
+
+  if (!moods[mood]) return;
+
+  const [emoji, mouth, message] = moods[mood];
+
+  document.getElementById("mood").textContent =
+    mood + " " + emoji;
+
+  document.getElementById("mouth").textContent = mouth;
+  document.getElementById("message").textContent = message;
+}
+
+function readText(dataView) {
+  return decoder.decode(
+    new Uint8Array(
+      dataView.buffer,
+      dataView.byteOffset,
+      dataView.byteLength
+    )
+  );
+}
+
+function updateSensor(text) {
+  const match = text.match(
+    /(-?\d+(?:\.\d+)?)C,\s*(\d+(?:\.\d+)?)%/
+  );
+
+  if (!match) {
+    status("Sensor: " + text);
+    return;
+  }
+
+  document.getElementById("temp").textContent =
+    match[1] + "°C";
+
+  document.getElementById("humidity").textContent =
+    match[2] + "%";
+}
+
+async function subscribe(service, uuid, handler) {
+  const characteristic =
+    await service.getCharacteristic(uuid);
+
+  characteristic.addEventListener(
+    "characteristicvaluechanged",
+    event => {
+      handler(readText(event.target.value));
+    }
+  );
+
+  await characteristic.startNotifications();
+
+  // Read current value immediately too
+  try {
+    const value = await characteristic.readValue();
+    handler(readText(value));
+  } catch (error) {
+    console.log("Initial read:", error);
+  }
+
+  return characteristic;
+}
+
+async function connectLumi() {
+  if (!navigator.bluetooth) {
+    status("Open this HTTPS page in Bluefy.");
+    return;
+  }
+
+  const button = document.getElementById("connectBtn");
+
+  try {
+    button.disabled = true;
+    status("Searching for LumiBuddy...");
+
+    // Must run from the Connect button press
+    device = await navigator.bluetooth.requestDevice({
+      filters: [{ name: "LumiBuddy" }],
+      optionalServices: [SERVICE]
+    });
+
+    device.addEventListener(
+      "gattserverdisconnected",
+      () => {
+        commandCharacteristic = null;
+        button.disabled = false;
+        button.textContent = "🔵 Reconnect Lumi Buddy";
+        status("Disconnected");
+      }
+    );
+
+    const server = await device.gatt.connect();
+    const service = await server.getPrimaryService(SERVICE);
+
+    commandCharacteristic =
+      await service.getCharacteristic(COMMAND);
+
+    await subscribe(service, SENSOR, updateSensor);
+
+    await subscribe(service, TOUCH, text => {
+      document.getElementById("touch").textContent = text;
+    });
+
+    await subscribe(service, EMOTION, text => {
+      setMood(text.trim().toUpperCase());
+    });
+
+    status("Connected to LumiBuddy 💜");
+    button.textContent = "✅ LumiBuddy Connected";
+
+  } catch (error) {
+    status("Connection error: " + error.message);
+    button.disabled = false;
+  }
+}
+
+async function sendCommand(command) {
+  if (!commandCharacteristic) {
+    status("Connect LumiBuddy first.");
+    return;
+  }
+
+  try {
+    const data = encoder.encode(command);
+
+    await commandCharacteristic.writeValueWithResponse(data);
+
+    status("Sent: " + command);
+  } catch (error) {
+    status("Write error: " + error.message);
+  }
+}
+</script>
+</body>
+</html>
