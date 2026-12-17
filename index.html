@@ -1,1455 +1,324 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport"
- content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#241b3c">
-<title>Lumi Buddy V12.7</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#181429">
+<title>Lumi Buddy 💜</title>
 <style>
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  min-height: 100vh;
-  background: linear-gradient(
-    160deg,#181327,#48356d
-  );
-  color: #fff;
-  text-align: center;
-  font-family: -apple-system,Arial,sans-serif;
-}
-
-.app {
-  max-width: 440px;
-  margin: auto;
-  padding: 24px 18px 45px;
-}
-
-h1 { margin: 5px 0; }
-
-.subtitle {
-  color: #d5c6fa;
-  font-size: 13px;
-  line-height: 1.5;
-}
-
-.card {
-  background: #382b56;
-  padding: 17px;
-  border-radius: 19px;
-  margin-bottom: 13px;
-}
-
-.face-card {
-  background: #30254c;
-  padding: 26px 12px 20px;
-  border-radius: 28px;
-  margin: 22px 0 15px;
-}
-
-/* MAIN FACE */
-.face {
-  position: relative;
-  width: 240px;
-  height: 240px;
-  margin: auto;
-  border: 4px solid #b49cf6;
-  border-radius: 50%;
-  background: radial-gradient(
-    circle at 35% 25%,
-    #a48aed,#58408e 76%
-  );
-  box-shadow: 0 0 35px #a68beb55;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  animation: floating 3.5s ease-in-out infinite;
-}
-
-/* NORMAL EYES */
-.eyes {
-  display: flex;
-  gap: 38px;
-  margin-top: 5px;
-}
-
-.eye {
-  position: relative;
-  width: 51px;
-  height: 65px;
-  background: white;
-  border-radius: 50%;
-  overflow: hidden;
-  transition: height .25s,width .25s;
-}
-
-.pupil {
-  position: absolute;
-  left: 14px;
-  top: 23px;
-  width: 22px;
-  height: 29px;
-  background: #281b43;
-  border-radius: 50%;
-  transition: transform .22s ease-out;
-}
-
-.shine {
-  position: absolute;
-  left: 5px;
-  top: 4px;
-  width: 8px;
-  height: 10px;
-  background: white;
-  border-radius: 50%;
-}
-
-/* HEART EYES */
-.heart-eyes {
-  display: none;
-  position: absolute;
-  top: 73px;
-  left: 0;
-  right: 0;
-  justify-content: center;
-  gap: 32px;
-  font-size: 51px;
-  line-height: 1;
-  animation: heartbeat .7s ease-in-out infinite;
-}
-
-body.loved .eyes {
-  visibility: hidden;
-}
-
-body.loved .heart-eyes {
-  display: flex;
-}
-
-/* MOUTH */
-.mouth {
-  margin-top: 17px;
-  font-size: 38px;
-  line-height: 1;
-  color: #25173f;
-  transform-origin: center;
-}
-
-/* SPEAKING ANIMATION */
-body.talking .mouth {
-  animation: talking .22s ease-in-out infinite alternate;
-}
-
-/* EATING ANIMATION */
-body.eating .face {
-  animation: bounce .42s ease-in-out infinite;
-}
-
-body.eating .mouth {
-  animation: chewing .27s ease-in-out infinite alternate;
-}
-
-.food {
-  display: none;
-  position: absolute;
-  bottom: 20px;
-  right: 44px;
-  font-size: 37px;
-  animation: foodMove .65s ease-in-out infinite alternate;
-}
-
-body.eating .food {
-  display: block;
-}
-
-/* CHEEKS */
-.cheek {
-  position: absolute;
-  top: 147px;
-  width: 28px;
-  height: 13px;
-  background: #ffa4dd;
-  border-radius: 50%;
-  opacity: .65;
-}
-
-.cheek.left { left: 22px; }
-.cheek.right { right: 22px; }
-
-body.loved .cheek {
-  opacity: 1;
-  background: #ff7fc5;
-}
-
-/* SAD TEARS */
-.tear {
-  display: none;
-  position: absolute;
-  top: 139px;
-  width: 9px;
-  height: 18px;
-  border-radius: 50%;
-  background: #a7e9ff;
-  animation: tearFall 1.5s infinite;
-}
-
-.tear.left { left: 61px; }
-.tear.right { right: 61px; }
-
-body.sad .tear { display: block; }
-
-body.sad .eye:first-child {
-  transform: rotate(8deg);
-}
-
-body.sad .eye:last-child {
-  transform: rotate(-8deg);
-}
-
-/* SLEEP EFFECT */
-.zzz {
-  display: none;
-  position: absolute;
-  top: 27px;
-  right: 22px;
-  color: #e6d4ff;
-  font-size: 25px;
-  font-weight: bold;
-  animation: zzzFloat 2s ease-in-out infinite;
-}
-
-body.sleepy .zzz {
-  display: block;
-}
-
-body.sleepy .eye {
-  height: 7px;
-  margin-top: 29px;
-  margin-bottom: 29px;
-}
-
-body.sleepy .pupil {
-  display: none;
-}
-
-/* SIX MOODS */
-body.surprised .eye {
-  width: 59px;
-  height: 73px;
-}
-
-body.surprised .mouth {
-  transform: scale(1.2);
-}
-
-body.hot .eye {
-  height: 44px;
-  margin-top: 10px;
-  margin-bottom: 11px;
-}
-
-body.hot .cheek {
-  background: #ff7777;
-}
-
-body.cold .face {
-  animation: shiver .19s infinite alternate;
-}
-
-/* FLOATING HEARTS */
-.floating-heart {
-  position: absolute;
-  top: 55px;
-  font-size: 22px;
-  pointer-events: none;
-  animation: heartFloat 1.5s ease-out forwards;
-}
-
-.floating-heart.h1 { left: 30px; }
-.floating-heart.h2 {
-  right: 30px;
-  animation-delay: .15s;
-}
-
-/* UI TEXT */
-#mood { margin: 20px 0 8px; }
-
-#message {
-  min-height: 44px;
-  font-size: 15px;
-  line-height: 1.5;
-  color: #f0e7ff;
-}
-
-/* STATS */
-.stats {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-}
-
-.stat strong {
-  display: block;
-  font-size: 24px;
-  margin-top: 10px;
-}
-
-.pet-stats {
-  margin-top: 16px;
-  text-align: left;
-}
-
-.meter { margin-bottom: 15px; }
-
-.meter-head {
-  display: flex;
-  justify-content: space-between;
-  font-size: 14px;
-  margin-bottom: 8px;
-}
-
-.track {
-  height: 12px;
-  background: #211931;
-  border-radius: 20px;
-  overflow: hidden;
-}
-
-.fill {
-  height: 100%;
-  width: 50%;
-  border-radius: 20px;
-  transition: width .5s ease;
-}
-
-#happyFill { background: #f39bca; }
-#energyFill { background: #e7c172; }
-#fullFill { background: #91dfb0; }
-
-/* BUTTONS */
-button {
-  width: 100%;
-  border: 0;
-  border-radius: 14px;
-  padding: 14px 8px;
-  font-size: 14px;
-  font-weight: bold;
-  background: #baa0f7;
-  color: #24173f;
-  cursor: pointer;
-  touch-action: manipulation;
-}
-
-button:disabled { opacity: .5; }
-
-.buttons {
-  display: flex;
-  gap: 9px;
-  margin-top: 12px;
-}
-
-.buttons button { flex: 1; }
-
-.pet-buttons button {
-  padding: 14px 5px;
-}
-
-#status,#voiceStatus {
-  font-size: 13px;
-  line-height: 1.5;
-  color: #e7daff;
-  overflow-wrap: anywhere;
-}
-
-.voice-card {
-  background: #423265;
-  border: 1px solid #7860a7;
-}
-
-/* ANIMATIONS */
-.eye.blink {
-  animation: blink .18s ease-in-out;
-}
-
-@keyframes blink {
-  0%,100% { transform: scaleY(1); }
-  50% { transform: scaleY(.08); }
-}
-
-@keyframes floating {
-  0%,100% { transform: translateY(0); }
-  50% { transform: translateY(-6px); }
-}
-
-@keyframes bounce {
-  0%,100% { transform: translateY(0); }
-  50% { transform: translateY(-10px); }
-}
-
-@keyframes talking {
-  from { transform: scaleY(.55); }
-  to { transform: scaleY(1.4); }
-}
-
-@keyframes chewing {
-  from { transform: scale(.8,.55); }
-  to { transform: scale(1.1,1.3); }
-}
-
-@keyframes foodMove {
-  from { transform: translateY(5px); }
-  to { transform: translate(-11px,-22px); }
-}
-
-@keyframes heartbeat {
-  0%,100% { transform: scale(1); }
-  50% { transform: scale(1.13); }
-}
-
-@keyframes heartFloat {
-  0% {
-    opacity: 1;
-    transform: translateY(0) scale(.6);
-  }
-  100% {
-    opacity: 0;
-    transform: translateY(-75px) scale(1.5);
-  }
-}
-
-@keyframes zzzFloat {
-  0%,100% {
-    opacity: .5;
-    transform: translateY(6px);
-  }
-  50% {
-    opacity: 1;
-    transform: translateY(-10px);
-  }
-}
-
-@keyframes tearFall {
-  from {
-    transform: translateY(0);
-    opacity: 1;
-  }
-  to {
-    transform: translateY(22px);
-    opacity: 0;
-  }
-}
-
-@keyframes shiver {
-  from { transform: translateX(-2px); }
-  to { transform: translateX(2px); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .face,.eye,.tear,.mouth,.heart-eyes,
-  .zzz,.food,.floating-heart {
-    animation: none !important;
-  }
-}
+  * { box-sizing: border-box; }
+  body { margin:0; min-height:100vh; font-family:-apple-system,BlinkMacSystemFont,Arial,sans-serif; color:#fff; background:linear-gradient(160deg,#181429,#30244a); text-align:center; }
+  .app { max-width:430px; margin:auto; padding:26px 20px 45px; }
+  h1 { margin:8px 0; }
+  .subtitle,.small { color:#c4b8e4; font-size:13px; }
+  .face-area { margin:25px 0 15px; background:#30264c; padding:28px 12px; border-radius:30px; }
+  .face { width:230px; height:230px; border-radius:50%; margin:auto; background:linear-gradient(145deg,#7964bf,#493381); box-shadow:0 0 35px #8063bd55; display:flex; flex-direction:column; align-items:center; justify-content:center; animation:float 3s ease-in-out infinite; position:relative; }
+  .eyes { display:flex; gap:43px; margin-bottom:22px; }
+  .eye { width:34px; height:49px; background:#fff; border-radius:50%; animation:blink 5s infinite; }
+  .face.sleepy .eye { height:5px; width:38px; border-radius:9px; background:#211437; animation:none; margin-top:25px; margin-bottom:19px; }
+  .face.hot .eye { height:27px; margin-top:11px; margin-bottom:11px; }
+  .face.surprised .eye { transform:scaleY(1.12); }
+  .mouth { font-size:35px; line-height:1; min-height:42px; display:flex; align-items:center; justify-content:center; }
+  .face.talking .mouth { animation:talk .26s ease-in-out infinite alternate; }
+  .face.feeding .mouth { animation:talk .24s ease-in-out infinite alternate; }
+  .face.petting::after { content:'♥'; position:absolute; top:42px; right:34px; color:#ff9acd; font-size:30px; animation:heart .8s ease-in-out infinite alternate; }
+  #mood { font-size:21px; font-weight:bold; margin-top:20px; }
+  #message { color:#e1d7fb; min-height:22px; }
+  .stats { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:18px 0; }
+  .stat,.touch-count { background:#342b50; border-radius:17px; }
+  .stat { padding:17px 8px; }
+  .stat span { display:block; margin-top:8px; font-size:22px; font-weight:bold; }
+  .touch-count { padding:15px; margin-bottom:18px; }
+  button { padding:14px 13px; border:0; border-radius:16px; background:#a68bea; color:#201536; font-weight:bold; font-size:15px; cursor:pointer; }
+  button:disabled { opacity:.45; cursor:not-allowed; }
+  button:focus-visible, input:focus-visible { outline:3px solid #fff; outline-offset:3px; }
+  .connect { width:100%; }
+  .controls { display:flex; gap:12px; margin:12px 0; }
+  .controls button { flex:1; min-width:0; }
+  .voice-panel { background:#342b50; border-radius:17px; padding:15px; margin-top:17px; text-align:left; }
+  .voice-row { display:flex; align-items:center; gap:10px; }
+  .voice-row label { flex:1; font-size:15px; font-weight:600; }
+  .voice-row input { width:20px; height:20px; accent-color:#a68bea; }
+  .voice-row button { font-size:13px; padding:10px; }
+  .voice-hint { color:#c4b8e4; font-size:12px; margin:10px 0 0; line-height:1.5; }
+  .small { margin-top:14px; min-height:18px; }
+  @keyframes blink { 0%,45%,49%,100% { transform:scaleY(1); } 47% { transform:scaleY(.08); } }
+  @keyframes float { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-7px); } }
+  @keyframes talk { from { transform:scaleY(.55) scaleX(.85); } to { transform:scaleY(1.28) scaleX(1.12); } }
+  @keyframes heart { from { transform:translateY(2px) scale(.9); } to { transform:translateY(-7px) scale(1.2); } }
+  @media (prefers-reduced-motion:reduce) { .face,.eye { animation:none; } }
 </style>
 </head>
-
-<body class="happy">
+<body>
 <div class="app">
-
-<h1>💜 Lumi Buddy</h1>
-<p class="subtitle">
-  Advanced Facial Animations · V12.7
-</p>
-
-<!-- LUMI FACE -->
-<div class="face-card">
-
-  <div class="face" id="face">
-
-    <div class="eyes">
-      <div class="eye">
-        <div class="pupil">
-          <span class="shine"></span>
-        </div>
-      </div>
-      <div class="eye">
-        <div class="pupil">
-          <span class="shine"></span>
-        </div>
-      </div>
+  <h1>💜 Lumi Buddy</h1>
+  <div class="subtitle">Your little companion</div>
+  <div class="face-area">
+    <div class="face" id="face">
+      <div class="eyes"><div class="eye"></div><div class="eye"></div></div>
+      <div class="mouth" id="mouth">ᴗ</div>
     </div>
-
-    <div class="heart-eyes">
-      <span>💗</span>
-      <span>💗</span>
+    <div id="mood">HAPPY 😊</div>
+    <p id="message">I'm happy to see you!</p>
+  </div>
+  <div class="stats">
+    <div class="stat">🌡️ Temperature<span id="temp">--°C</span></div>
+    <div class="stat">💧 Humidity<span id="humidity">--%</span></div>
+  </div>
+  <div class="touch-count">👆 Touch Count: <strong id="touch">0</strong></div>
+  <button class="connect" id="connectBtn" onclick="connectLumi()">🔵 Connect Lumi Buddy</button>
+  <div class="controls">
+    <button class="command" onclick="sendCommand('SAD')">😢 SAD</button>
+    <button class="command" onclick="sendCommand('HAPPY')">😊 HAPPY</button>
+  </div>
+  <div class="controls">
+    <button class="command" onclick="sendCommand('FEED')">🍪 FEED</button>
+    <button class="command" onclick="sendCommand('PET')">💕 PET</button>
+    <button class="command" onclick="sendCommand('SLEEP')">😴 SLEEP</button>
+  </div>
+  <div class="controls">
+    <button class="command" onclick="sendCommand('ON')">💡 LED ON</button>
+    <button class="command" onclick="sendCommand('OFF')">🌙 LED OFF</button>
+  </div>
+  <div class="voice-panel">
+    <div class="voice-row">
+      <input id="voiceEnabled" type="checkbox" onchange="handleVoiceToggle()">
+      <label for="voiceEnabled">🔊 Enable Lumi Voice</label>
+      <button onclick="speakCurrentMood()">🗣️ Speak</button>
     </div>
-
-    <span class="cheek left"></span>
-    <span class="cheek right"></span>
-    <span class="tear left"></span>
-    <span class="tear right"></span>
-
-    <div class="zzz">Zzz</div>
-    <div class="food">🍓</div>
-
-    <div class="mouth" id="mouth">ᴗ</div>
-
+    <p class="voice-hint">Uses your MP3 files when configured below; otherwise tries the browser's built-in English voice. The physical mouth animates while speech plays when BLE is connected.</p>
   </div>
-
-  <h2 id="mood">HAPPY 😊</h2>
-  <p id="message">
-    I'm so happy you're here!
-  </p>
-
+  <div class="small" id="status" role="status" aria-live="polite">Not connected</div>
 </div>
-
-<!-- PET STATUS -->
-<div class="card">
-
-  <h3>💗 Lumi's Pet Status</h3>
-
-  <div class="pet-stats">
-
-    <div class="meter">
-      <div class="meter-head">
-        <span>❤️ Happiness</span>
-        <span id="happyValue">75%</span>
-      </div>
-      <div class="track">
-        <div class="fill" id="happyFill"></div>
-      </div>
-    </div>
-
-    <div class="meter">
-      <div class="meter-head">
-        <span>⚡ Energy</span>
-        <span id="energyValue">65%</span>
-      </div>
-      <div class="track">
-        <div class="fill" id="energyFill"></div>
-      </div>
-    </div>
-
-    <div class="meter">
-      <div class="meter-head">
-        <span>🍎 Fullness</span>
-        <span id="fullValue">60%</span>
-      </div>
-      <div class="track">
-        <div class="fill" id="fullFill"></div>
-      </div>
-    </div>
-
-  </div>
-
-  <div class="buttons pet-buttons">
-    <button onclick="feedLumi()">🍓 Feed</button>
-    <button onclick="petLumi()">💜 Pet</button>
-    <button onclick="toggleSleep()" id="sleepBtn">
-      😴 Sleep
-    </button>
-  </div>
-
-  <p id="petStatus" class="subtitle">
-    Lumi is ready to play!
-  </p>
-
-</div>
-
-<!-- SENSOR DATA -->
-<div class="stats">
-  <div class="card stat">
-    🌡️ Temperature
-    <strong id="temp">--°C</strong>
-  </div>
-
-  <div class="card stat">
-    💧 Humidity
-    <strong id="humidity">--%</strong>
-  </div>
-</div>
-
-<div class="card">
-  👆 Touch Count:
-  <strong id="touch">--</strong>
-</div>
-
-<!-- BLUETOOTH -->
-<button id="connectBtn"
-        onclick="connectLumi()">
-  🔵 Connect Lumi Buddy
-</button>
-
-<div class="buttons">
-  <button onclick="sendCommand('SAD')">
-    😢 SAD
-  </button>
-  <button onclick="sendCommand('HAPPY')">
-    😊 HAPPY
-  </button>
-</div>
-
-<div class="buttons">
-  <button onclick="sendCommand('ON')">
-    💡 LED ON
-  </button>
-  <button onclick="sendCommand('OFF')">
-    🌙 LED OFF
-  </button>
-</div>
-
-<p id="status">Bluetooth: Not connected</p>
-
-<!-- AI VOICE -->
-<div class="card voice-card">
-
-  <h3>🎀 Cute & Playful AI Voice</h3>
-
-  <p class="subtitle">
-    Recorded MP3 voice with
-    animated talking mouth.
-  </p>
-
-  <button id="audioBtn"
-          onclick="enableLumiAudio()">
-    🔊 Enable AI Voice
-  </button>
-
-  <div class="buttons">
-    <button onclick="hearLumi()">
-      💜 Hear Lumi
-    </button>
-    <button onclick="stopLumiAudio()">
-      ⏹ Stop Voice
-    </button>
-  </div>
-
-  <p id="voiceStatus">
-    AI Voice not enabled.
-  </p>
-
-</div>
-
-</div>
-
 <script>
-// =====================================
-// LUMI BUDDY V12.7
-// FACIAL ANIMATIONS + VIRTUAL PET
-// =====================================
+'use strict';
+const SERVICE = '4fafc201-1fb5-459e-8fcc-c5c9c331914b';
+const COMMAND = 'beb5483e-36e1-4688-b7f5-ea07361b26a8';
+const SENSOR  = 'e1b90001-95e7-4b64-8e9e-11aa22bb33cc';
+const TOUCH   = 'e1b90002-95e7-4b64-8e9e-11aa22bb33cc';
+const EMOTION = 'e1b90003-95e7-4b64-8e9e-11aa22bb33cc';
 
-// BLE UUIDs (unchanged)
-const SERVICE =
-"4fafc201-1fb5-459e-8fcc-c5c9c331914b";
-
-const COMMAND =
-"beb5483e-36e1-4688-b7f5-ea07361b26a8";
-
-const SENSOR =
-"e1b90001-95e7-4b64-8e9e-11aa22bb33cc";
-
-const TOUCH =
-"e1b90002-95e7-4b64-8e9e-11aa22bb33cc";
-
-const EMOTION =
-"e1b90003-95e7-4b64-8e9e-11aa22bb33cc";
-
-const encoder = new TextEncoder();
-const decoder = new TextDecoder();
+// OPTIONAL: Put the EXACT paths of your six existing MP3 files here.
+// Examples: HAPPY: 'audio/happy.mp3' or HAPPY: 'happy.mp3'.
+// Empty means use speechSynthesis if available (not prerecorded MP3).
+const VOICE_FILES = {
+  HAPPY: '', SAD: '', SURPRISED: '',
+  SLEEPY: '', HOT: '', COLD: ''
+};
+const MOODS = {
+  HAPPY:     { emoji:'😊', mouth:'ᴗ', message:"I'm happy to see you!" },
+  SAD:       { emoji:'😢', mouth:'︵', message:'Can you cheer me up?' },
+  SURPRISED: { emoji:'😲', mouth:'O', message:'Oh! You touched me!' },
+  SLEEPY:    { emoji:'😴', mouth:'﹏', message:"Zzz... I'm sleepy." },
+  HOT:       { emoji:'🥵', mouth:'﹏', message:"It's getting hot!" },
+  COLD:      { emoji:'🥶', mouth:'︵', message:'Brrr... So cold!' }
+};
+const ACTION_MESSAGES = {
+  FEED: 'Yummy! Thank you for feeding me!',
+  PET: 'Aww! I love your pets!',
+  SLEEP: 'Good night! Sweet dreams!'
+};
 
 let device = null;
-let commandChar = null;
+let commandCharacteristic = null;
+let currentMood = 'HAPPY';
+let voiceEnabled = false;
+let activeAudio = null;
+let activeUtterance = null;
+let speechToken = 0;
+let talkActive = false;
+let action = '';
+let actionTimeout = null;
+let writeQueue = Promise.resolve();
+const decoder = new TextDecoder();
+const encoder = new TextEncoder();
+const $ = id => document.getElementById(id);
 
-const face = document.getElementById("face");
-const eyes = document.querySelectorAll(".eye");
-const pupils = document.querySelectorAll(".pupil");
-const connectBtn =
-  document.getElementById("connectBtn");
+function status(message) { $('status').textContent = message; }
+function readText(view) { return decoder.decode(new Uint8Array(view.buffer,view.byteOffset,view.byteLength)); }
 
-function setStatus(text) {
-  document.getElementById("status").textContent = text;
+function paintFace() {
+  const mood = MOODS[currentMood] || MOODS.HAPPY;
+  $('mood').textContent = currentMood + ' ' + mood.emoji;
+  $('message').textContent = action ? ACTION_MESSAGES[action] : mood.message;
+  $('face').className = 'face';
+  $('face').classList.add(currentMood.toLowerCase());
+  if (action === 'FEED') $('face').classList.add('feeding');
+  if (action === 'PET') $('face').classList.add('petting');
+  if (talkActive) $('face').classList.add('talking');
+  $('mouth').textContent = talkActive || action === 'FEED' ? 'O' : mood.mouth;
 }
-
-function setVoiceStatus(text) {
-  document.getElementById("voiceStatus").textContent = text;
+function setMood(mood) {
+  const next = String(mood).trim().toUpperCase();
+  if (!MOODS[next]) return;
+  const changed = next !== currentMood;
+  currentMood = next;
+  paintFace();
+  // Speak only when mood truly changes; avoid duplicate BLE notifications.
+  // If speech is blocked by mobile autoplay policy, the Speak button still works.
+  if (changed && voiceEnabled && !action) speakPhrase(next);
 }
-
-function setPetStatus(text) {
-  document.getElementById("petStatus").textContent = text;
+function updateSensor(text) {
+  const match = text.match(/(-?\d+(?:\.\d+)?)C,\s*(\d+(?:\.\d+)?)%/);
+  if (!match) { console.log('Unexpected sensor value:', text); return; }
+  $('temp').textContent = match[1] + '°C';
+  $('humidity').textContent = match[2] + '%';
 }
-
-// =====================================
-// PET MEMORY
-// Compatible with V12.6 saved status
-// =====================================
-const SAVE_KEY = "lumi_v126_pet";
-
-const defaultPet = {
-  happiness: 75,
-  energy: 65,
-  fullness: 60,
-  sleeping: false,
-  updatedAt: Date.now()
-};
-
-function clamp(x) {
-  return Math.max(0,Math.min(100,x));
-}
-
-function loadPet() {
-  try {
-    const value = localStorage.getItem(SAVE_KEY);
-    if (!value) return {...defaultPet};
-
-    const data = JSON.parse(value);
-
-    if (
-      !Number.isFinite(data.happiness) ||
-      !Number.isFinite(data.energy) ||
-      !Number.isFinite(data.fullness)
-    ) {
-      return {...defaultPet};
-    }
-
-    return {
-      happiness: clamp(data.happiness),
-      energy: clamp(data.energy),
-      fullness: clamp(data.fullness),
-      sleeping: Boolean(data.sleeping),
-      updatedAt: Number.isFinite(data.updatedAt)
-        ? data.updatedAt
-        : Date.now()
-    };
-
-  } catch (error) {
-    return {...defaultPet};
-  }
-}
-
-let pet = loadPet();
-
-function advancePet() {
-  const now = Date.now();
-
-  const hours = Math.max(
-    0,
-    Math.min(24,(now - pet.updatedAt)/3600000)
-  );
-
-  pet.fullness = clamp(
-    pet.fullness - hours * 3
-  );
-
-  pet.happiness = clamp(
-    pet.happiness - hours * 1.5
-  );
-
-  pet.energy = clamp(
-    pet.energy + hours *
-    (pet.sleeping ? 25 : -2)
-  );
-
-  pet.updatedAt = now;
-}
-
-function savePet() {
-  try {
-    localStorage.setItem(
-      SAVE_KEY,
-      JSON.stringify(pet)
-    );
-  } catch (error) {
-    console.log("Save unavailable:",error);
-  }
-}
-
-function updatePetUI() {
-  const values = [
-    ["happy",pet.happiness],
-    ["energy",pet.energy],
-    ["full",pet.fullness]
-  ];
-
-  values.forEach(([name,value]) => {
-    document.getElementById(
-      name+"Value"
-    ).textContent = Math.round(value)+"%";
-
-    document.getElementById(
-      name+"Fill"
-    ).style.width = value+"%";
+async function subscribe(service, uuid, handler) {
+  const characteristic = await service.getCharacteristic(uuid);
+  characteristic.addEventListener('characteristicvaluechanged', event => {
+    handler(readText(event.target.value));
   });
-
-  document.getElementById(
-    "sleepBtn"
-  ).textContent = pet.sleeping
-    ? "☀️ Wake" : "😴 Sleep";
-
-  savePet();
-}
-
-advancePet();
-updatePetUI();
-
-// =====================================
-// EYE MOVEMENTS
-// =====================================
-let currentMood = "HAPPY";
-let bleMood = "HAPPY";
-let trackingUntil = 0;
-let temporaryTimer = null;
-
-function lookAt(x,y) {
-  const px = Math.max(-1,Math.min(1,x));
-  const py = Math.max(-1,Math.min(1,y));
-
-  pupils.forEach(pupil => {
-    pupil.style.transform =
-      `translate(${px*10}px,${py*9}px)`;
-  });
-}
-
-function blink() {
-  if (
-    currentMood === "SLEEPY" ||
-    currentMood === "LOVED"
-  ) return;
-
-  eyes.forEach(eye => {
-    eye.classList.remove("blink");
-    void eye.offsetWidth;
-    eye.classList.add("blink");
-  });
-}
-
-function scheduleBlink() {
-  const delay = 2200 + Math.random()*3500;
-
-  setTimeout(() => {
-    blink();
-
-    if (Math.random() < 0.25) {
-      setTimeout(blink,330);
-    }
-
-    scheduleBlink();
-  },delay);
-}
-
-scheduleBlink();
-
-setInterval(() => {
-  if (Date.now() < trackingUntil) return;
-
-  if (
-    currentMood === "SLEEPY" ||
-    currentMood === "LOVED"
-  ) {
-    lookAt(0,0);
-    return;
-  }
-
-  lookAt(
-    Math.random()*1.6-0.8,
-    Math.random()*1.2-0.6
-  );
-},2300);
-
-face.addEventListener("pointermove",event => {
-  const rect = face.getBoundingClientRect();
-
-  const x =
-    ((event.clientX-rect.left)/rect.width-.5)*2;
-
-  const y =
-    ((event.clientY-rect.top)/rect.height-.5)*2;
-
-  trackingUntil = Date.now()+1800;
-  lookAt(x,y);
-});
-
-face.addEventListener("pointerleave",() => {
-  trackingUntil = 0;
-});
-
-// =====================================
-// MOOD CONFIGURATION
-// =====================================
-const moodFaces = {
-  HAPPY: ["😊","ᴗ"],
-  SURPRISED: ["😲","O"],
-  SAD: ["😢","︵"],
-  SLEEPY: ["😴","﹏"],
-  HOT: ["🥵","﹏"],
-  COLD: ["🥶","︵"],
-  EATING: ["😋","ᴗ"],
-  LOVED: ["🥰","ᴗ"]
-};
-
-const moodMessages = {
-  HAPPY: "Yay! You're here! I missed you!",
-  SURPRISED: "Oh! Hehe, you surprised me!",
-  SAD: "Aww... I'm feeling a little sad.",
-  SLEEPY: "Mmm... I'm so sleepy. Sweet dreams!",
-  HOT: "Phew! It's so warm!",
-  COLD: "Brrr! It's chilly!",
-  EATING: "Yummy! Thank you for the food!",
-  LOVED: "Aww! I love you so much!"
-};
-
-// =====================================
-// MP3 AI VOICE
-// =====================================
-const audioFiles = {
-  HAPPY: "voices/happy.mp3",
-  SURPRISED: "voices/surprised.mp3",
-  SAD: "voices/sad.mp3",
-  SLEEPY: "voices/sleepy.mp3",
-  HOT: "voices/hot.mp3",
-  COLD: "voices/cold.mp3"
-};
-
-const lumiAudio = new Audio();
-lumiAudio.preload = "auto";
-lumiAudio.volume = 1;
-
-let audioEnabled = false;
-let audioPlayingMood = null;
-let audioRequest = 0;
-
-function stopTalkingAnimation() {
-  document.body.classList.remove("talking");
-}
-
-lumiAudio.addEventListener("playing",() => {
-  document.body.classList.add("talking");
-
-  setVoiceStatus(
-    "🔊 Speaking: "+audioPlayingMood
-  );
-});
-
-lumiAudio.addEventListener("ended",() => {
-  stopTalkingAnimation();
-  audioPlayingMood = null;
-  setVoiceStatus("✅ Finished speaking.");
-});
-
-lumiAudio.addEventListener("pause",() => {
-  stopTalkingAnimation();
-});
-
-lumiAudio.addEventListener("error",() => {
-  stopTalkingAnimation();
-  setVoiceStatus(
-    "❌ MP3 failed to load. Check /voices/"
-  );
-});
-
-function playLumiMood(mood,manual=false) {
-  if (!audioEnabled) return;
-
-  // LOVED and EATING use the happy MP3.
-  const audioMood =
-    mood === "LOVED" || mood === "EATING"
-      ? "HAPPY"
-      : mood;
-
-  if (!audioFiles[audioMood]) return;
-
-  // Normal mood changes do not cut off
-  // an already-playing sentence.
-  if (
-    !manual &&
-    !lumiAudio.paused &&
-    !lumiAudio.ended &&
-    audioMood !== "SURPRISED"
-  ) {
-    return;
-  }
-
-  const requestId = ++audioRequest;
-
-  lumiAudio.pause();
-  stopTalkingAnimation();
-
-  audioPlayingMood = audioMood;
-  lumiAudio.src = audioFiles[audioMood];
-  lumiAudio.load();
-
-  const result = lumiAudio.play();
-
-  if (result && result.catch) {
-    result.catch(error => {
-      if (requestId !== audioRequest) return;
-
-      stopTalkingAnimation();
-      setVoiceStatus(
-        "Audio: "+error.name+
-        ". Tap Hear Lumi to retry."
-      );
-    });
-  }
-}
-
-function enableLumiAudio() {
-  audioEnabled = true;
-
-  document.getElementById(
-    "audioBtn"
-  ).textContent = "✅ AI Voice Enabled";
-
-  playLumiMood(currentMood,true);
-}
-
-function hearLumi() {
-  audioEnabled = true;
-
-  document.getElementById(
-    "audioBtn"
-  ).textContent = "✅ AI Voice Enabled";
-
-  playLumiMood(currentMood,true);
-}
-
-function stopLumiAudio() {
-  audioRequest++;
-  lumiAudio.pause();
-
-  try {
-    lumiAudio.currentTime = 0;
-  } catch (error) {}
-
-  audioPlayingMood = null;
-  stopTalkingAnimation();
-  setVoiceStatus("⏹ Voice stopped.");
-}
-
-// =====================================
-// FLOATING HEART PARTICLES
-// =====================================
-function showHearts() {
-  document.querySelectorAll(
-    ".floating-heart"
-  ).forEach(element => element.remove());
-
-  ["h1","h2"].forEach(className => {
-    const heart = document.createElement("span");
-
-    heart.className =
-      "floating-heart "+className;
-
-    heart.textContent = "💗";
-    face.appendChild(heart);
-
-    heart.addEventListener(
-      "animationend",
-      () => heart.remove()
-    );
-
-    // Cleanup if reduced motion disables
-    // the animation-end event.
-    setTimeout(() => heart.remove(),2000);
-  });
-}
-
-// =====================================
-// MOOD DISPLAY
-// =====================================
-function displayMood(mood,voice=true) {
-  if (!moodFaces[mood]) return;
-
-  const changed = mood !== currentMood;
-  currentMood = mood;
-
-  // Preserve talking state during speech.
-  const isTalking =
-    !lumiAudio.paused && !lumiAudio.ended;
-
-  document.body.className =
-    mood.toLowerCase();
-
-  if (isTalking) {
-    document.body.classList.add("talking");
-  }
-
-  document.getElementById(
-    "mood"
-  ).textContent =
-    mood+" "+moodFaces[mood][0];
-
-  document.getElementById(
-    "mouth"
-  ).textContent = moodFaces[mood][1];
-
-  document.getElementById(
-    "message"
-  ).textContent = moodMessages[mood];
-
-  if (mood === "SURPRISED") {
-    lookAt(0,0);
-  }
-
-  if (mood === "LOVED" && changed) {
-    showHearts();
-  }
-
-  if (voice && changed) {
-    playLumiMood(mood);
-  }
-}
-
-function cancelTemporaryMood() {
-  if (temporaryTimer !== null) {
-    clearTimeout(temporaryTimer);
-    temporaryTimer = null;
-  }
-}
-
-function temporaryMood(mood,duration=2200) {
-  cancelTemporaryMood();
-
-  displayMood(mood);
-
-  temporaryTimer = setTimeout(() => {
-    temporaryTimer = null;
-
-    if (pet.sleeping) {
-      displayMood("SLEEPY",false);
-    } else {
-      displayMood(bleMood,false);
-    }
-  },duration);
-}
-
-// =====================================
-// FEED / PET / SLEEP ACTIONS
-// =====================================
-function feedLumi() {
-  advancePet();
-
-  if (pet.sleeping) {
-    updatePetUI();
-    setPetStatus(
-      "Wake Lumi before feeding."
-    );
-    return;
-  }
-
-  pet.fullness = clamp(
-    pet.fullness+20
-  );
-
-  pet.happiness = clamp(
-    pet.happiness+5
-  );
-
-  updatePetUI();
-  setPetStatus(
-    "🍓 Yummy! Lumi is eating!"
-  );
-
-  temporaryMood("EATING",2600);
-}
-
-function petLumi() {
-  advancePet();
-
-  if (pet.sleeping) {
-    updatePetUI();
-    setPetStatus(
-      "Lumi is sleeping. Tap Wake."
-    );
-    return;
-  }
-
-  pet.happiness = clamp(
-    pet.happiness+15
-  );
-
-  pet.energy = clamp(
-    pet.energy-3
-  );
-
-  updatePetUI();
-
-  setPetStatus(
-    "💗 Lumi loves your attention!"
-  );
-
-  temporaryMood("LOVED",2300);
-}
-
-function toggleSleep() {
-  advancePet();
-
-  pet.sleeping = !pet.sleeping;
-
-  cancelTemporaryMood();
-  updatePetUI();
-
-  if (pet.sleeping) {
-    setPetStatus("😴 Lumi is sleeping...");
-    displayMood("SLEEPY");
-  } else {
-    pet.energy = clamp(pet.energy+5);
-    updatePetUI();
-
-    setPetStatus(
-      "☀️ Good morning, Lumi!"
-    );
-
-    displayMood(bleMood);
-  }
-}
-
-// Update stats periodically.
-setInterval(() => {
-  advancePet();
-  updatePetUI();
-},30000);
-
-if (pet.sleeping) {
-  displayMood("SLEEPY",false);
-}
-
-// =====================================
-// PHYSICAL TTP223 TOUCH
-// =====================================
-let lastTouchCount = null;
-
-function onTouchCount(text) {
-  const count = Number(text.trim());
-
-  if (!Number.isFinite(count) || count < 0) {
-    return;
-  }
-
-  document.getElementById(
-    "touch"
-  ).textContent = String(count);
-
-  // Initial reading is not a new touch.
-  if (lastTouchCount === null) {
-    lastTouchCount = count;
-    return;
-  }
-
-  if (count > lastTouchCount && !pet.sleeping) {
-    advancePet();
-
-    const newTouches = Math.min(
-      count-lastTouchCount,5
-    );
-
-    pet.happiness = clamp(
-      pet.happiness+newTouches*10
-    );
-
-    updatePetUI();
-
-    setPetStatus(
-      "👆 Lumi felt your touch!"
-    );
-
-    temporaryMood("SURPRISED",2000);
-  }
-
-  lastTouchCount = count;
-}
-
-// =====================================
-// BLE MOOD UPDATES
-// =====================================
-function onBleMood(text) {
-  const mood = text.trim().toUpperCase();
-
-  if (
-    !moodFaces[mood] ||
-    mood === "EATING" ||
-    mood === "LOVED"
-  ) return;
-
-  const changed = mood !== bleMood;
-  bleMood = mood;
-
-  if (pet.sleeping) return;
-
-  // Let temporary reactions finish.
-  if (temporaryTimer !== null) return;
-
-  if (changed || mood !== currentMood) {
-    displayMood(mood);
-  }
-}
-
-// =====================================
-// SENSOR DATA
-// =====================================
-function decode(value) {
-  return decoder.decode(value);
-}
-
-function showSensor(text) {
-  const match = text.match(
-    /(-?\d+(?:\.\d+)?)C,\s*(\d+(?:\.\d+)?)%/
-  );
-
-  if (!match) return;
-
-  document.getElementById(
-    "temp"
-  ).textContent = match[1]+"°C";
-
-  document.getElementById(
-    "humidity"
-  ).textContent = match[2]+"%";
-}
-
-// =====================================
-// BLE SUBSCRIPTION
-// =====================================
-async function subscribe(service,uuid,handler) {
-  const characteristic =
-    await service.getCharacteristic(uuid);
-
-  characteristic.addEventListener(
-    "characteristicvaluechanged",
-    event => {
-      handler(decode(event.target.value));
-    }
-  );
-
   await characteristic.startNotifications();
-
-  try {
-    const first =
-      await characteristic.readValue();
-
-    handler(decode(first));
-
-  } catch (error) {
-    console.log(
-      "Initial read unavailable:",error
-    );
-  }
-
+  try { handler(readText(await characteristic.readValue())); }
+  catch (err) { console.log('Initial BLE read unavailable:', err); }
   return characteristic;
 }
-
-// =====================================
-// BLUETOOTH CONNECT
-// =====================================
+function connected() {
+  return !!(device && device.gatt && device.gatt.connected && commandCharacteristic);
+}
 async function connectLumi() {
-  if (!navigator.bluetooth) {
-    setStatus(
-      "Use Bluefy for Bluetooth."
-    );
-    return;
-  }
-
-  if (device && device.gatt.connected) {
-    device.gatt.disconnect();
-    return;
-  }
-
-  connectBtn.disabled = true;
-
+  if (!navigator.bluetooth) { status('Open this HTTPS page in Bluefy (Web Bluetooth).'); return; }
+  const button = $('connectBtn');
+  if (connected()) { status('Already connected to LumiBuddy 💜'); return; }
   try {
-    setStatus("Searching for LumiBuddy...");
-
-    device =
-      await navigator.bluetooth.requestDevice({
-        filters:[{name:"LumiBuddy"}],
-        optionalServices:[SERVICE]
-      });
-
-    device.addEventListener(
-      "gattserverdisconnected",
-      () => {
-        commandChar = null;
-        lastTouchCount = null;
-
-        connectBtn.disabled = false;
-        connectBtn.textContent =
-          "🔵 Connect Lumi Buddy";
-
-        setStatus("Bluetooth disconnected");
-      }
-    );
-
+    button.disabled = true;
+    status('Searching for LumiBuddy...');
+    device = await navigator.bluetooth.requestDevice({
+      filters: [{name:'LumiBuddy'}], optionalServices:[SERVICE]
+    });
+    device.addEventListener('gattserverdisconnected', () => {
+      commandCharacteristic = null;
+      writeQueue = Promise.resolve();
+      stopVoice(false);
+      button.disabled = false;
+      button.textContent = '🔵 Reconnect Lumi Buddy';
+      status('Disconnected');
+    });
     const server = await device.gatt.connect();
-
-    const service =
-      await server.getPrimaryService(SERVICE);
-
-    commandChar =
-      await service.getCharacteristic(COMMAND);
-
-    await subscribe(
-      service,SENSOR,showSensor
-    );
-
-    await subscribe(
-      service,TOUCH,onTouchCount
-    );
-
-    await subscribe(
-      service,EMOTION,onBleMood
-    );
-
-    connectBtn.disabled = false;
-    connectBtn.textContent =
-      "✅ Connected - Tap to Disconnect";
-
-    setStatus("Connected to LumiBuddy 💜");
-
+    const service = await server.getPrimaryService(SERVICE);
+    commandCharacteristic = await service.getCharacteristic(COMMAND);
+    await subscribe(service, SENSOR, updateSensor);
+    await subscribe(service, TOUCH, text => { $('touch').textContent = text.trim(); });
+    await subscribe(service, EMOTION, setMood);
+    status('Connected to LumiBuddy 💜');
+    button.textContent = '✅ LumiBuddy Connected';
   } catch (error) {
-    commandChar = null;
-    connectBtn.disabled = false;
-
-    connectBtn.textContent =
-      "🔵 Connect Lumi Buddy";
-
-    setStatus(
-      "Connection error: "+error.message
-    );
+    commandCharacteristic = null;
+    status('Connection error: ' + error.message);
+    button.disabled = false;
   }
 }
 
-// =====================================
-// BLE COMMANDS
-// =====================================
-async function sendCommand(command) {
-  if (!commandChar) {
-    setStatus(
-      "Connect LumiBuddy first."
-    );
-    return;
-  }
-
-  try {
-    const bytes = encoder.encode(command);
-
-    if (commandChar.writeValueWithResponse) {
-      await commandChar.writeValueWithResponse(bytes);
+// Queue writes to avoid simultaneous BLE GATT operations from voice and buttons.
+function sendCommand(command) {
+  if (!connected()) { status('Connect LumiBuddy first.'); return Promise.resolve(false); }
+  const chr = commandCharacteristic;
+  const bytes = encoder.encode(command);
+  const job = writeQueue.catch(() => {}).then(async () => {
+    if (!connected() || commandCharacteristic !== chr) return false;
+    if (typeof chr.writeValueWithResponse === 'function') {
+      await chr.writeValueWithResponse(bytes);
+    } else if (typeof chr.writeValue === 'function') {
+      await chr.writeValue(bytes);
+    } else if (typeof chr.writeValueWithoutResponse === 'function') {
+      await chr.writeValueWithoutResponse(bytes);
     } else {
-      await commandChar.writeValue(bytes);
+      throw new Error('BLE characteristic is not writable');
     }
+    status('Sent: ' + command);
+    return true;
+  }).catch(error => { status('Write error: ' + error.message); return false; });
+  writeQueue = job;
+  if (['FEED','PET','SLEEP'].includes(command)) {
+    job.then(ok => { if (ok) startAction(command); });
+  }
+  return job;
+}
+function startAction(command) {
+  if (actionTimeout) clearTimeout(actionTimeout);
+  action = command;
+  paintFace();
+  const duration = command === 'FEED' ? 3500 : command === 'PET' ? 3000 : 20000;
+  actionTimeout = setTimeout(() => {
+    action = '';
+    actionTimeout = null;
+    paintFace();
+  }, duration);
+  if (voiceEnabled) speakPhrase(command);
+}
 
-    setStatus("Command sent: "+command);
-
-  } catch (error) {
-    setStatus(
-      "Write error: "+error.message
-    );
+// Browser audio + physical display share the same start/stop events.
+function beginTalking(token) {
+  if (token !== speechToken || !voiceEnabled) return;
+  talkActive = true;
+  paintFace();
+  // This BLE command starts physical GC9A01 mouth movement.
+  if (connected()) sendCommand('SPEAK_START');
+}
+function endTalking(token) {
+  if (token !== speechToken) return;
+  talkActive = false;
+  paintFace();
+  if (connected()) sendCommand('SPEAK_STOP');
+}
+function stopVoice(notifyDevice = true) {
+  speechToken++;
+  if (activeAudio) { activeAudio.pause(); activeAudio.removeAttribute('src'); activeAudio.load(); activeAudio = null; }
+  if (window.speechSynthesis) window.speechSynthesis.cancel();
+  activeUtterance = null;
+  talkActive = false;
+  paintFace();
+  if (notifyDevice && connected()) sendCommand('SPEAK_STOP');
+}
+function speakPhrase(key) {
+  if (!voiceEnabled) return;
+  const message = ACTION_MESSAGES[key] || (MOODS[key] && MOODS[key].message);
+  if (!message) return;
+  stopVoice();
+  const token = speechToken;
+  const filename = VOICE_FILES[key] || '';
+  if (filename) {
+    const audio = new Audio(filename);
+    activeAudio = audio;
+    audio.addEventListener('playing', () => beginTalking(token));
+    audio.addEventListener('ended', () => endTalking(token));
+    audio.addEventListener('pause', () => endTalking(token));
+    audio.addEventListener('error', () => {
+      endTalking(token);
+      status('Audio file error: ' + filename);
+    });
+    audio.play().catch(error => status('Audio play blocked: ' + error.message));
+  } else if ('speechSynthesis' in window && 'SpeechSynthesisUtterance' in window) {
+    const utterance = new SpeechSynthesisUtterance(message);
+    utterance.lang = 'en-US';
+    utterance.rate = 1.05;
+    utterance.pitch = 1.35;
+    utterance.onstart = () => beginTalking(token);
+    utterance.onend = () => endTalking(token);
+    utterance.onerror = () => endTalking(token);
+    activeUtterance = utterance;
+    window.speechSynthesis.speak(utterance);
+  } else {
+    status('Configure the MP3 file paths to enable voice on this browser.');
   }
 }
+function speakCurrentMood() {
+  if (!voiceEnabled) { status('Enable Lumi Voice first.'); return; }
+  speakPhrase(action || currentMood);
+}
+function handleVoiceToggle() {
+  voiceEnabled = $('voiceEnabled').checked;
+  if (!voiceEnabled) {
+    stopVoice();
+    status('Voice disabled');
+  } else {
+    status('Voice enabled 💜 Tap Speak or interact with Lumi.');
+  }
+}
+
+// Safari may lack Web Bluetooth. Keep the rest of the website visible.
+paintFace();
 </script>
 </body>
 </html>
